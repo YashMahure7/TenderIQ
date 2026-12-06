@@ -18,14 +18,20 @@ TenderIQ is an AI-assisted application that analyses tender document packs and e
 
 ## Technology Stack
 
-- **Language:** Python
-- **User interface:** Streamlit
-- **Data validation and schemas:** Pydantic
-- **Document processing:** PyMuPDF, pdfplumber, pandas, openpyxl
-- **OCR:** RapidOCR and ONNX Runtime
-- **LLM integrations:** Gemini, Groq, OpenAI-compatible APIs, and Ollama (depending on configuration)
-- **Reports:** JSON and Excel
+The final project uses the following technologies:
+
+- **Programming language:** Python
+- **Frontend / application interface:** Streamlit
+- **LLM integration:** Google Gemini API using the `google-genai` Python SDK
+- **Structured data models and validation:** Pydantic v2 and pydantic-settings
+- **PDF processing:** PyMuPDF (`pymupdf`) and pdfplumber
+- **Excel processing and report generation:** pandas, openpyxl, and XlsxWriter
+- **Image handling and OCR:** Pillow, OpenCV, RapidOCR, and ONNX Runtime
+- **Configuration and secrets:** python-dotenv
 - **Testing:** pytest
+- **Output formats:** JSON and Excel (`.xlsx`)
+
+The repository also contains provider adapter code for other LLM backends, but Gemini is the cloud LLM configured in the supplied `.env.example`. This README lists the technologies used by the final project rather than every provider option mentioned in the implementation or challenge description.
 
 ## Project Structure
 
@@ -53,9 +59,7 @@ TenderIQ/
 
 - Python 3.10 or later (Python 3.13 was used during development).
 - Git (optional, for version control).
-- An LLM provider configured for extraction:
-  - A local Ollama installation and a compatible model, or
-  - An API key for a supported cloud provider.
+- A Google Gemini API key for LLM-based extraction.
 
 Some OCR and document-processing dependencies may take a few minutes to install.
 
@@ -109,15 +113,15 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Open `.env` and configure the provider, model, and API key as required by your chosen provider. For example, for Gemini:
+Open `.env` and add your Google Gemini API key. The supplied `.env.example` is configured for Gemini:
 
 ```env
 LLM_PROVIDER=gemini
-LLM_MODEL=your-supported-gemini-model
-LLM_API_KEY=your_api_key
+LLM_MODEL=gemini-3.5-flash-lite
+LLM_API_KEY=your_gemini_api_key
 ```
 
-For local Ollama, configure `LLM_PROVIDER=ollama`, set `LLM_MODEL` to a model already installed locally, and ensure the Ollama service is running.
+Use a Gemini model available to your API account if the example model is unavailable. Keep your real API key only in the local `.env` file; never commit it.
 
 **Never commit `.env` or publish API keys.** The repository's `.gitignore` excludes local secrets and confidential tender inputs.
 
@@ -158,7 +162,7 @@ PYTHONPATH=src python -m pytest -q
 
 The main configuration is managed in `src/tenderiq/config.py`. Environment variables are loaded from `.env`. `.env.example` provides the available configuration keys and example defaults.
 
-The application supports multiple LLM provider options in its configuration. The selected provider and model must be compatible with the installed client and your local/API setup.
+The final `.env.example` selects Google Gemini. The LLM client contains adapters for additional providers, but they are optional and are not listed as part of the primary final-project technology stack above.
 
 ## Limitations and Review Notes
 
