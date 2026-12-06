@@ -174,4 +174,4 @@ Do not upload confidential tender packs, challenge PDFs, API keys, `.env` files,
 
 ## Author
 
-**TenderIQ – Tender Requirements Extraction Project**
+**Yash Mahure**
