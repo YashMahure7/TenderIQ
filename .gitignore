@@ -1,0 +1,30 @@
+# Environment & Secrets (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Confidential Challenge & Tender Documents (NEVER publish to GitHub)
+tender_01/
+tender_*/
+Analyzer-Tensor-Round1-Tender-Challenge.pdf
+*confidential*
+
+# Generated Outputs & Temporary Files
+outputs/
+uploads/
+*.log
+
+# Python & Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Archives and generated backups
+*.zip
+.mypy_cache/
+.ruff_cache/
